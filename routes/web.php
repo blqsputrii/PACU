@@ -22,3 +22,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout'); });
 
 Route::middleware(['auth', 'role:2'])->group(function () {
 Route::get('/history', [HistoryController::class, 'index'])->name('history.index'); });
+
+Route::middleware(['auth', 'role:1'])->group(function () {
+Route::get('/verifikasi', [VerifikasiController::class, 'index'])->name('verifikasi.index');
+Route::get('/verifikasi.show', [VerifikasiController::class, 'show'])->name('verifikasi.show');
+Route::post('/verifikasi.update', [VerifikasiController::class, 'update'])->name('verifikasi.update'); });
