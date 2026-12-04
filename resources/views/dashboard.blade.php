@@ -35,11 +35,6 @@
 <div class="text-center mt-2 z-1">
     <h1 class="fw-bold text-pacu-orange mb-1">Monthly Leaderboard</h1>
     <p class="text-muted small mb-2">Congratulations On Your Outstanding Performance! &middot; {{ $periode }}</p>
-    @auth
-        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">
-            Halo, {{ Auth::user()->nama }} ({{ Auth::user()->id_role == 1 ? 'Admin' : 'Pegawai' }})
-        </span>
-    @endauth
 </div>
 
 @if ($ranking->isEmpty())
