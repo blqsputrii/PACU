@@ -14,7 +14,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link text-white fw-semibold {{ request()->is('verifikasi*') ? 'text-decoration-underline' : '' }}">
+                            <a href="{{ route('verifikasi.index') }}" class="nav-link text-white fw-semibold {{ request()->is('verifikasi*') ? 'text-decoration-underline' : '' }}">
                                 Verifikasi
                             </a>
                         </li>
