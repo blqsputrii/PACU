@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,9 +10,7 @@ class AuthController extends Controller
 {
     public function showRegister()
     {
-        $roles = Role::where('id_role', User::ROLE_PEGAWAI)->get();
-
-        return view('auth.register', compact('roles'));
+        return view('auth.register');
     }
 
     public function register(Request $request)
@@ -22,15 +19,15 @@ class AuthController extends Controller
             'nama' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:100', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'id_role' => ['required', 'in:'.User::ROLE_PEGAWAI],
         ], [
             'nama.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.unique' => 'Email sudah terdaftar.',
             'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama.',
-            'id_role.in' => 'Role tidak valid.',
         ]);
+
+        $data['id_role'] = User::ROLE_PEGAWAI;
 
         User::create($data);
 

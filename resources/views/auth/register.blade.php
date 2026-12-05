@@ -44,21 +44,6 @@
             class="form-control pacu-input" required>
     </div>
 
-    <div class="mb-2">
-        <label for="id_role" class="form-label fw-medium small">Role</label>
-        <select id="id_role" name="id_role"
-            class="form-select pacu-input @error('id_role') is-invalid @enderror" required>
-                        @foreach ($roles as $role)
-                <option value="{{ $role->id_role }}" {{ old('id_role') == $role->id_role ? 'selected' : '' }}>
-                    {{ $role->nama_role }}
-                </option>
-            @endforeach
-        </select>
-        @error('id_role')
-            <div class="invalid-feedback ps-3">{{ $message }}</div>
-        @enderror
-    </div>
-
     <div class="text-end mb-3">
         <span class="text-muted" style="font-size: 0.72rem;">I already have an account</span>
     </div>

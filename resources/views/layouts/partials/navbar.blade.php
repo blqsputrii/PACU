@@ -1,15 +1,21 @@
 <header class="container-xl pt-4 pb-3">
     <nav class="navbar navbar-expand">
         <div class="container-fluid px-2">
-            <a class="navbar-brand text-white fw-bolder fs-2 tracking-wide" href="{{ Auth::check() ? route('dashboard') : route('beranda') }}">
+            <a class="navbar-brand text-white fw-bolder fs-2" href="{{ auth()->check() ? route('dashboard') : route('beranda') }}">
                 PACU!
             </a>
 
-            <ul class="navbar-nav ms-auto align-items-center gap-3 gap-md-4">
+            <ul class="navbar-nav ms-auto align-items-center gap-3 gap-md-4 flex-wrap">
                 @auth
+                    <li class="nav-item">
+                        <a href="{{ route('dashboard') }}" class="nav-link text-white fw-semibold {{ request()->routeIs('dashboard') ? 'text-decoration-underline' : '' }}">
+                            Leaderboard
+                        </a>
+                    </li>
+
                     @if (Auth::user()->id_role == 1)
                         <li class="nav-item">
-                            <a href="#" class="nav-link text-white fw-semibold {{ request()->is('pegawai*') ? 'text-decoration-underline' : '' }}">
+                            <a href="{{ route('pegawai.index') }}" class="nav-link text-white fw-semibold {{ request()->is('pegawai*') ? 'text-decoration-underline' : '' }}">
                                 Manajemen &amp; Status Pegawai
                             </a>
                         </li>
@@ -20,7 +26,7 @@
                         </li>
                     @else
                         <li class="nav-item">
-                            <a href="#" class="nav-link text-white fw-semibold {{ request()->is('progress*') ? 'text-decoration-underline' : '' }}">
+                            <a href="{{ route('progress.create') }}" class="nav-link text-white fw-semibold {{ request()->is('progress*') ? 'text-decoration-underline' : '' }}">
                                 Input
                             </a>
                         </li>
@@ -41,9 +47,13 @@
                     </li>
                 @else
                     <li class="nav-item">
-                        <a href="{{ route('login') }}" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold text-warning">
-                            Login
-                        </a>
+                        <a href="{{ route('beranda') }}" class="nav-link text-white fw-semibold text-decoration-underline">Leaderboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('login') }}" class="nav-link text-white fw-semibold">Log In</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('register') }}" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold text-warning">Sign Up</a>
                     </li>
                 @endauth
             </ul>
