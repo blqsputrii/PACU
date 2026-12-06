@@ -24,6 +24,16 @@
                                 Verifikasi
                             </a>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Lainnya
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item {{ request()->is('aturan-poin*') ? 'active' : '' }}" href="{{ route('aturan-poin.index') }}">Aturan Poin</a></li>
+                                <li><a class="dropdown-item {{ request()->is('banding*') ? 'active' : '' }}" href="{{ route('banding.index') }}">Banding</a></li>
+                                <li><a class="dropdown-item {{ request()->is('periode*') ? 'active' : '' }}" href="{{ route('periode.index') }}">Tutup Periode</a></li>
+                            </ul>
+                        </li>
                     @else
                         <li class="nav-item">
                             <a href="{{ route('progress.create') }}" class="nav-link text-white fw-semibold {{ request()->is('progress*') ? 'text-decoration-underline' : '' }}">

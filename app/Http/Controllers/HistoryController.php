@@ -9,7 +9,7 @@ class HistoryController extends Controller
 {
     public function index()
     {
-        $prospects = Prospect::with(['kategori', 'verifikasi', 'aktivitas'])
+        $prospects = Prospect::with(['kategori', 'verifikasi', 'aktivitas', 'banding'])
             ->where('id_user', Auth::id())
             ->orderByDesc('tanggal_prospek')
             ->orderByDesc('id_prospek')

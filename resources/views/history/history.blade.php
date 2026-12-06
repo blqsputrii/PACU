@@ -18,6 +18,7 @@
                     <th>No Telepon Kantor</th>
                     <th>Poin</th>
                     <th>Status</th>
+                    <th>Banding</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,10 +37,21 @@
                                 {{ $status }}
                             </span>
                         </td>
+                        <td>
+                            @if ($p->banding)
+                                <span class="badge rounded-pill {{ $p->banding->status === 'Approved' ? 'bg-success' : ($p->banding->status === 'Rejected' ? 'bg-danger' : 'bg-warning text-dark') }}">
+                                    {{ $p->banding->status }}
+                                </span>
+                            @elseif ($status === 'Rejected')
+                                <a href="{{ route('banding.create', $p->id_prospek) }}" class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-semibold">Ajukan</a>
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-4">Belum Ada Riwayat Progress</td>
+                        <td colspan="9" class="text-center text-muted py-4">Belum ada riwayat progress</td>
                     </tr>
                 @endforelse
             </tbody>

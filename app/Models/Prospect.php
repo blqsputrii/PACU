@@ -53,4 +53,9 @@ class Prospect extends Model
     {
         return $this->hasOne(PointsLedger::class, 'id_prospek', 'id_prospek');
     }
+
+    public function banding()
+    {
+        return $this->hasOne(Banding::class, 'id_prospek', 'id_prospek');
+    }
 }
