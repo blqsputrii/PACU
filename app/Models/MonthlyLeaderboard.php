@@ -15,10 +15,16 @@ class MonthlyLeaderboard extends Model
         'total_poin',
         'peringkat',
         'id_user',
+        'id_penutupan',
     ];
 
     public function pegawai()
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');
+    }
+
+    public function penutupan()
+    {
+        return $this->belongsTo(PenutupanPeriode::class, 'id_penutupan', 'id_penutupan');
     }
 }
