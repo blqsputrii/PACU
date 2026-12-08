@@ -29,9 +29,11 @@
                                 Lainnya
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item {{ request()->is('kategori*') ? 'active' : '' }}" href="{{ route('kategori.index') }}">Kategori Properti</a></li>
                                 <li><a class="dropdown-item {{ request()->is('aturan-poin*') ? 'active' : '' }}" href="{{ route('aturan-poin.index') }}">Aturan Poin</a></li>
                                 <li><a class="dropdown-item {{ request()->is('banding*') ? 'active' : '' }}" href="{{ route('banding.index') }}">Banding</a></li>
                                 <li><a class="dropdown-item {{ request()->is('periode*') ? 'active' : '' }}" href="{{ route('periode.index') }}">Tutup Periode</a></li>
+                                <li><a class="dropdown-item {{ request()->is('klaim-reward*') ? 'active' : '' }}" href="{{ route('klaim.index') }}">Klaim Reward</a></li>
                             </ul>
                         </li>
                     @else
@@ -43,6 +45,16 @@
                         <li class="nav-item">
                             <a href="{{ route('history.index') }}" class="nav-link text-white fw-semibold {{ request()->is('history*') ? 'text-decoration-underline' : '' }}">
                                 History
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('reward.index') }}" class="nav-link text-white fw-semibold {{ request()->is('reward*') ? 'text-decoration-underline' : '' }}">
+                                Reward
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('kategori.index') }}" class="nav-link text-white fw-semibold {{ request()->is('kategori*') ? 'text-decoration-underline' : '' }}">
+                                Kategori
                             </a>
                         </li>
                     @endif
