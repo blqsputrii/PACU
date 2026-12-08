@@ -10,6 +10,9 @@ use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\PenutupanPeriodeController;
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\VerifikasiController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\RewardController;
+use App\Http\Controllers\KlaimRewardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LeaderboardController::class, 'index'])->name('beranda');
@@ -24,6 +27,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'role'])->group(function () {
     Route::get('/dashboard', [LeaderboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
 });
 
 Route::middleware(['auth', 'role:2'])->group(function () {
@@ -32,6 +36,8 @@ Route::middleware(['auth', 'role:2'])->group(function () {
     Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
     Route::get('/banding/ajukan/{id}', [BandingController::class, 'create'])->name('banding.create');
     Route::post('/banding/ajukan/{id}', [BandingController::class, 'store'])->name('banding.store');
+    Route::get('/reward', [RewardController::class, 'index'])->name('reward.index');
+    Route::post('/reward', [RewardController::class, 'store'])->name('reward.store');
 });
 
 Route::middleware(['auth', 'role:1'])->group(function () {
@@ -49,4 +55,7 @@ Route::middleware(['auth', 'role:1'])->group(function () {
     Route::get('/banding', [KeputusanBandingController::class, 'index'])->name('banding.index');
     Route::get('/banding/{id}', [KeputusanBandingController::class, 'show'])->name('banding.show');
     Route::post('/banding/{id}', [KeputusanBandingController::class, 'update'])->name('banding.update');
+    Route::resource('kategori', KategoriController::class)->except(['index', 'show']);
+    Route::get('/klaim-reward', [KlaimRewardController::class, 'index'])->name('klaim.index');
+    Route::post('/klaim-reward/{id}', [KlaimRewardController::class, 'update'])->name('klaim.update');
 });
