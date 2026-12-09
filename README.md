@@ -1,58 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PACU (Pencapaian Aktif & Capaian Unggul)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Deskripsi aplikasi
 
-## About Laravel
+PACU adalah aplikasi web untuk gamifikasi dan monitoring performa outreach akuisisi properti pada **PT Elpix Global Vision**.
+Pegawai (Internal Acquisition Team) mencatat prospek agen properti beserta bukti pendukung. Admin memverifikasi
+prospek tersebut. Prospek yang disetujui menghasilkan poin yang dicatat di buku besar poin (`points_ledger`) dan
+menjadi peringkat pada **Leaderboard bulanan**. Poin juga dapat ditukar menjadi reward, dan prospek yang ditolak dapat dibanding.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Dibangun dengan Laravel dan PostgreSQL. Tugas UAS mata kuliah Pengembangan Perangkat Lunak Web (Framework),
+Kelompok 3, D4 Teknik Informatika, Fakultas Vokasi, Universitas Airlangga.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Anggota dan pembagian peran
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Nama | NIM | Peran | Transaksi | Bagian yang dikerjakan |
+|---|---|---|---|---|
+| Bilqis Vivian Putri | 434251019 | Database (migration, model, seeder), konfigurasi, tampilan autentikasi dan layout, verifikasi, banding, laporan rekap, aturan poin | M3, T2, T5 | Lihat daftar Bilqis di bawah |
+| Lavrian Indanus Riski R. | 434251022 | Autentikasi, kategori properti, input progres, riwayat, dashboard, tampilan | M2, T1 | Lihat daftar Lavrian di bawah |
+| Davidya Neynatasya Risjayanti | 434251033 | Pegawai, penutupan periode, klaim reward, leaderboard, middleware role | M1, T3, T4 | Lihat daftar Davidya di bawah |
 
-## Learning Laravel
+### Bagian yang dikerjakan: Bilqis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. AturanPoinController.php
+2. BandingController.php
+3. HistoryController.php
+4. KeputusanBandingController.php
+5. LaporanController.php
+6. VerifikasiController.php
+7. AturanPoinRequest.php
+8. StoreBandingRequest.php
+9. Seluruh file di `app/Models`
+10. AppServiceProvider.php (`Paginator::useBootstrapFive()`)
+11. bootstrap/app.php (alias middleware `role` dan `redirectUsersTo`)
+12. UserFactory.php (disesuaikan dengan tabel users)
+13. Seluruh migration tabel aplikasi (13 file, selain `create_sessions_table` milik Lavrian)
+14. DatabaseSeeder.php (bersama Lavrian)
+15. Seluruh view di `resources/views/auth`
+16. Seluruh view di `resources/views/errors`
+17. views/laporan/rekap.blade.php
+18. navbar.blade.php (bersama Lavrian)
+19. views/layouts/app.blade.php
+20. views/layouts/guest.blade.php
+21. Seluruh view di `resources/views/verifikasi`
+22. routes/web.php (bersama Davidya)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Bagian yang dikerjakan: Lavrian
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. AuthController.php
+2. KategoriController.php
+3. ProgressController.php
+4. KategoriRequest.php
+5. StoreProgressRequest.php
+6. Migration create_sessions_table
+7. Seluruh view di `resources/views/aturan-poin`
+8. Seluruh view di `resources/views/banding`
+9. views/history/history.blade.php
+10. Seluruh view di `resources/views/kategori`
+11. navbar.blade.php (bersama Bilqis)
+12. progress/create.blade.php
+13. views/dashboard.blade.php
+14. DatabaseSeeder.php (bersama Bilqis)
+15. Pengujian Web
+16. Docker Web
 
-## Agentic Development
+### Bagian yang dikerjakan: Davidya
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. KlaimRewardController.php
+2. LeaderboardController.php
+3. PegawaiController.php
+4. PenutupanPeriodeController.php
+5. RewardController.php
+6. CheckRole.php
+7. StoreKlaimRequest.php
+8. TutupPeriodeRequest.php
+9. views/klaim-reward/index.blade.php
+10. views/pegawai/index.blade.php
+11. Seluruh view di `resources/views/periode`
+12. views/reward/index.blade.php
+13. routes/web.php (bersama Bilqis)
+14. PegawaiRequest.php
+15. Seluruh view di `resources/views/pegawai`
+
+## ERD
+
+![ERD PACU](docs/erd.png)
+
+Sumber diagram ada di `docs/erd.mmd`. Tabel bawaan Laravel (`cache`, `cache_locks`, `jobs`, `sessions`, dan sejenisnya) tidak digambar.
+
+## Matriks hak akses
+
+C = create, R = read, U = update, D = delete, `-` = tidak ada akses. Role 1 = Admin, Role 2 = Pegawai.
+
+| Fitur | Guest | Role 2 (Pegawai) | Role 1 (Admin) |
+|---|---|---|---|
+| Leaderboard bulanan | R | R | R |
+| M1 Pegawai | - | - | C R U D |
+| M2 Kategori Properti | - | R | C R U D |
+| M3 Aturan Poin | - | - | C R U D |
+| T1 Input Progres Prospek | - | C R (miliknya) | R |
+| T2 Verifikasi | - | R (miliknya) | R U |
+| T3 Penutupan Periode | - | - | C R |
+| T4 Klaim Reward | - | C R (miliknya) | R U |
+| T5 Banding | - | C R (miliknya) | R U |
+| Laporan rekap per kategori | - | - | R |
+
+Role disimpan di tabel `roles` dan berelasi ke `users` (`users.id_role`). Pembatasan akses dilakukan di server dengan middleware
+`role` (`app/Http/Middleware/CheckRole.php`, alias di `bootstrap/app.php`) pada group route `role:1` dan `role:2`, bukan hanya
+dengan menyembunyikan menu. Pengguna yang tidak berhak mendapat respons 403; Guest dialihkan ke halaman login.
+Pegawai yang dinonaktifkan tidak dapat login dan langsung keluar dari sesinya.
+
+## Data master dan transaksi
+
+### Data master
+
+| Kode | Nama | Tabel | Controller | Keterangan |
+|---|---|---|---|---|
+| M1 | Pegawai | `users` (role Pegawai) | PegawaiController | CRUD, pencarian nama/email, pagination, ubah status aktif/nonaktif. Hapus ditolak bila pegawai sudah punya data prospek atau poin. |
+| M2 | Kategori Properti | `property_categories` | KategoriController | CRUD, pencarian, pagination. Hapus ditolak bila kategori sudah dipakai prospek atau aturan poin. |
+| M3 | Aturan Poin | `point_rules` | AturanPoinController | CRUD, pencarian, pagination. Berelasi ke kategori melalui `id_kategori` (kosong = berlaku untuk semua kategori). Nilai awal: merespon 100, survey 150, deal 250. |
+
+Setiap master memakai resource controller, Form Request untuk validasi, migration, dan seeder.
+Relasi antar master: `point_rules.id_kategori` ke `property_categories` (M3 dan M2), serta `prospect.id_user` ke `users` dan
+`prospect.id_kategori` ke `property_categories`.
+
+### Transaksi
+
+| Kode | Nama | Tabel | Controller | Keterangan |
+|---|---|---|---|---|
+| T1 | Input Progres Prospek | `prospect`, `prospect_activities`, `evidences`, `verifications` | ProgressController | Pegawai mengisi data agen, mencentang aktivitas, dan mengunggah bukti (jpg/jpeg/png, maksimal 2 MB). Disimpan dengan `DB::transaction()`. Status awal Pending. |
+| T2 | Verifikasi | `verifications`, `points_ledger` | VerifikasiController | Admin memilih Approved atau Rejected. Bila Approved, poin dicatat di `points_ledger`. Memakai `DB::transaction()` dan `lockForUpdate()`. |
+| T3 | Penutupan Periode | `penutupan_periode` (header), `monthly_leaderboard` (detail) | PenutupanPeriodeController | Admin menutup satu bulan; header dan seluruh baris peringkat disimpan dengan `DB::transaction()`. Satu periode hanya dapat ditutup sekali. |
+| T4 | Klaim Reward | `klaim_reward`, `points_ledger` | RewardController (Pegawai), KlaimRewardController (Admin) | Pegawai menukar poin; bila Admin menyetujui, dibuat baris poin negatif di `points_ledger` sehingga saldo berkurang. |
+| T5 | Banding | `banding`, `verifications`, `points_ledger` | BandingController (Pegawai), KeputusanBandingController (Admin) | Pegawai membanding prospek yang Rejected; bila Admin menyetujui, status verifikasi menjadi Approved dan poin dicatat. |
+
+Alur status dua role (Pegawai mengajukan, Admin memutuskan) terdapat pada T1/T2, T4, dan T5. Transaksi yang mengubah data lain:
+T2 (poin masuk ledger), T4 (saldo poin berkurang), dan T5 (status prospek berubah dan poin dicatat).
+
+### Laporan (Query Builder)
+
+| Laporan | Controller | Keterangan |
+|---|---|---|
+| Leaderboard bulanan | LeaderboardController | `leftJoin`, `groupBy`, `SUM`, dan `COALESCE` atas total poin pegawai aktif pada bulan berjalan. Dapat dilihat Guest. |
+| Rekap per kategori | LaporanController | `leftJoin`, `groupBy`, `COUNT`, dan `SUM` atas jumlah prospek per status verifikasi dan total poin per kategori, dengan filter bulan dan tahun. |
+
+## Cara instalasi dan menjalankan
+
+Prasyarat: PHP 8.3 atau lebih baru, Composer, dan PostgreSQL (buat satu database kosong).
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Ubah bagian database pada `.env` sesuai PostgreSQL yang dipakai:
 
-## Contributing
+```
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=<nama database>
+DB_USERNAME=<username>
+DB_PASSWORD=<password>
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Lalu jalankan:
 
-## Code of Conduct
+```bash
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka http://127.0.0.1:8000. `migrate:fresh --seed` membuat seluruh tabel dan mengisi data awal dari seeder
+(role, akun, kategori properti, aturan poin, dan contoh prospek). Perintah ini menghapus seluruh data yang ada.
+`storage:link` diperlukan agar bukti yang diunggah dapat ditampilkan.
 
-## Security Vulnerabilities
+## Akun seeder
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Semua akun memakai password `password123`.
 
-## License
+| Role | Nama | Email |
+|---|---|---|
+| Admin | Admin PACU | admin@gmail.com |
+| Pegawai | Pegawai PACU | pegawai@gmail.com |
+| Pegawai | Vivi | vivi@gmail.com |
+| Pegawai | Lavie | lavie@gmail.com |
+| Pegawai | Tasya | tasya@gmail.com |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Registrasi publik (`/register`) hanya membuat akun Pegawai. Akun Admin dibuat melalui seeder.
