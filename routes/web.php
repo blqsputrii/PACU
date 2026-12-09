@@ -4,15 +4,16 @@ use App\Http\Controllers\AturanPoinController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BandingController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KeputusanBandingController;
+use App\Http\Controllers\KlaimRewardController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\PenutupanPeriodeController;
 use App\Http\Controllers\ProgressController;
-use App\Http\Controllers\VerifikasiController;
-use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\RewardController;
-use App\Http\Controllers\KlaimRewardController;
+use App\Http\Controllers\VerifikasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LeaderboardController::class, 'index'])->name('beranda');
@@ -46,6 +47,8 @@ Route::middleware(['auth', 'role:1'])->group(function () {
     Route::post('/verifikasi/{id}', [VerifikasiController::class, 'update'])->name('verifikasi.update');
     Route::get('/pegawai', [PegawaiController::class, 'index'])->name('pegawai.index');
     Route::patch('/pegawai/{id}/status', [PegawaiController::class, 'ubahStatus'])->name('pegawai.status');
+    Route::resource('pegawai', PegawaiController::class)->except(['index', 'show']);
+    Route::get('/laporan/rekap', [LaporanController::class, 'rekap'])->name('laporan.rekap');
     Route::resource('aturan-poin', AturanPoinController::class)
         ->except('show')
         ->parameters(['aturan-poin' => 'aturan_poin']);

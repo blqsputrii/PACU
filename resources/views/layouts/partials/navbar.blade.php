@@ -34,6 +34,7 @@
                                 <li><a class="dropdown-item {{ request()->is('banding*') ? 'active' : '' }}" href="{{ route('banding.index') }}">Banding</a></li>
                                 <li><a class="dropdown-item {{ request()->is('periode*') ? 'active' : '' }}" href="{{ route('periode.index') }}">Tutup Periode</a></li>
                                 <li><a class="dropdown-item {{ request()->is('klaim-reward*') ? 'active' : '' }}" href="{{ route('klaim.index') }}">Klaim Reward</a></li>
+                                <li><a class="dropdown-item {{ request()->is('laporan*') ? 'active' : '' }}" href="{{ route('laporan.rekap') }}">Laporan Rekap</a></li>
                             </ul>
                         </li>
                     @else
