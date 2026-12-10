@@ -11,7 +11,7 @@ Kelompok 3 Kelas TI-B2, D4 Teknik Informatika, Fakultas Vokasi, Universitas Airl
 ## Anggota dan pembagian peran
 
 | Nama | NIM | Peran | Master / Transaksi |
-|---|---|---|---|---|
+|---|---|---|---|
 | Bilqis Vivian Putri | 434251019 | Database (migration, model, seeder), konfigurasi, tampilan autentikasi dan layout, verifikasi, banding, laporan rekap, aturan poin | M3, T2, T5 |
 | Lavrian Indanus Riski R. | 434251022 | Autentikasi, kategori properti, input progres, riwayat, dashboard, tampilan | M2, T1 |
 | Davidya Neynatasya Risjayanti | 434251033 | Pegawai, penutupan periode, klaim reward, leaderboard, middleware role | M1, T3, T4 |
