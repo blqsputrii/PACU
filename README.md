@@ -3,20 +3,18 @@
 ## Deskripsi aplikasi
 
 PACU adalah aplikasi web untuk gamifikasi dan monitoring performa outreach akuisisi properti pada **PT Elpix Global Vision**.
-Pegawai (Internal Acquisition Team) mencatat prospek agen properti beserta bukti pendukung. Admin memverifikasi
-prospek tersebut. Prospek yang disetujui menghasilkan poin yang dicatat di buku besar poin (`points_ledger`) dan
-menjadi peringkat pada **Leaderboard bulanan**. Poin juga dapat ditukar menjadi reward, dan prospek yang ditolak dapat dibanding.
+Pegawai mencatat prospek agen properti beserta bukti pendukung. Admin memverifikasi prospek tersebut. Prospek yang disetujui menghasilkan poin yang dicatat di buku besar po(`points_ledger`) dan menjadi peringkat pada **Leaderboard bulanan**. Poin juga dapat ditukar menjadi reward, dan prospek yang ditolak dapat dibanding.
 
 Dibangun dengan Laravel dan PostgreSQL. Tugas UAS mata kuliah Pengembangan Perangkat Lunak Web (Framework),
-Kelompok 3, D4 Teknik Informatika, Fakultas Vokasi, Universitas Airlangga.
+Kelompok 3 Kelas TI-B2, D4 Teknik Informatika, Fakultas Vokasi, Universitas Airlangga.
 
 ## Anggota dan pembagian peran
 
-| Nama | NIM | Peran | Transaksi | Bagian yang dikerjakan |
+| Nama | NIM | Peran | Master / Transaksi |
 |---|---|---|---|---|
-| Bilqis Vivian Putri | 434251019 | Database (migration, model, seeder), konfigurasi, tampilan autentikasi dan layout, verifikasi, banding, laporan rekap, aturan poin | M3, T2, T5 | Lihat daftar Bilqis di bawah |
-| Lavrian Indanus Riski R. | 434251022 | Autentikasi, kategori properti, input progres, riwayat, dashboard, tampilan | M2, T1 | Lihat daftar Lavrian di bawah |
-| Davidya Neynatasya Risjayanti | 434251033 | Pegawai, penutupan periode, klaim reward, leaderboard, middleware role | M1, T3, T4 | Lihat daftar Davidya di bawah |
+| Bilqis Vivian Putri | 434251019 | Database (migration, model, seeder), konfigurasi, tampilan autentikasi dan layout, verifikasi, banding, laporan rekap, aturan poin | M3, T2, T5 |
+| Lavrian Indanus Riski R. | 434251022 | Autentikasi, kategori properti, input progres, riwayat, dashboard, tampilan | M2, T1 |
+| Davidya Neynatasya Risjayanti | 434251033 | Pegawai, penutupan periode, klaim reward, leaderboard, middleware role | M1, T3, T4 |
 
 ### Bagian yang dikerjakan: Bilqis
 
@@ -84,7 +82,7 @@ Kelompok 3, D4 Teknik Informatika, Fakultas Vokasi, Universitas Airlangga.
 
 ![ERD PACU](docs/erd.png)
 
-Sumber diagram ada di `docs/erd.mmd`. Tabel bawaan Laravel (`cache`, `cache_locks`, `jobs`, `sessions`, dan sejenisnya) tidak digambar.
+Diagram ada di `docs/erd.mmd`. Tabel bawaan Laravel (`cache`, `cache_locks`, `jobs`, `sessions`, dan sejenisnya) tidak digambar.
 
 ## Matriks hak akses
 
@@ -174,6 +172,40 @@ php artisan serve
 Buka http://127.0.0.1:8000. `migrate:fresh --seed` membuat seluruh tabel dan mengisi data awal dari seeder
 (role, akun, kategori properti, aturan poin, dan contoh prospek). Perintah ini menghapus seluruh data yang ada.
 `storage:link` diperlukan agar bukti yang diunggah dapat ditampilkan.
+
+## Menjalankan dengan Docker
+
+Prasyarat: Docker Desktop (di Windows, WSL 2 aktif), serta port 8080 dan 5433 tidak sedang dipakai. Konfigurasi ada pada
+`Dockerfile`, `docker-compose.yml`, `docker/nginx.conf`, dan `.dockerignore` (tiga service: `web` = Nginx, `app` = PHP-FPM, `db` = PostgreSQL).
+
+```bash
+cp .env.example .env
+```
+
+Ubah bagian database pada `.env` (nilai `DB_HOST` adalah nama service, bukan `127.0.0.1`):
+
+```
+DB_CONNECTION=pgsql
+DB_HOST=db
+DB_PORT=5432
+DB_DATABASE=db_pacu
+DB_USERNAME=postgres
+DB_PASSWORD=rahasia
+```
+
+Lalu jalankan:
+
+```bash
+docker compose up -d --build
+docker compose exec app composer install
+docker compose exec app chmod -R 777 storage bootstrap/cache
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate:fresh --seed
+docker compose exec app php artisan storage:link
+```
+
+Buka http://localhost:8080. Untuk menghentikan: `docker compose down` (data tetap tersimpan di volume `db_data`;
+`docker compose down -v` ikut menghapus data).
 
 ## Akun seeder
 
